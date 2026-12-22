@@ -62,6 +62,15 @@ namespace Coflnet.Sky.Filter
             Assert.That(full(new SaveAuction() { Enchantments = new() { new Enchantment(Enchantment.EnchantmentType.corruption, 5) } }));
         }
 
+        [TestCase("looting")]
+        [TestCase("looting_new")]
+        public void EnchantDoesNotApplyByNamePrefix(string enchant)
+        {
+            var item = new Items.Client.Model.Item() { Modifiers = new() { new() { Slug = "!ench" + enchant, Value = "7" } } };
+            var names = filters.FiltersFor(item).Select(f => f.Name).Where(n => n.StartsWith("looting"));
+            Assert.That(names, Is.EqualTo(new[] { enchant }));
+        }
+
         [Test]
         public void Empty()
         {

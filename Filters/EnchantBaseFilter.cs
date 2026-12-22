@@ -22,7 +22,7 @@ namespace Coflnet.Sky.Filter
 
         public override IEnumerable<object> OptionsGet(OptionValues options)
         {
-            var all = options.Options.Where(o => o.Key.StartsWith("!ench" + enchantApiName)).FirstOrDefault().Value;
+            var all = options.Options.Where(o => o.Key == "!ench" + enchantApiName).FirstOrDefault().Value;
             if (all == null)
                 return new object[] { 0 };
             var ints = all.Select(o => Convert.ToInt32(o));
@@ -30,7 +30,7 @@ namespace Coflnet.Sky.Filter
         }
 
         public override Func<Coflnet.Sky.Items.Client.Model.Item, bool> IsApplicable =>
-                i => i.Modifiers.Where(m => m.Slug.StartsWith("!ench" + enchantApiName)).Any();
+                i => i.Modifiers.Where(m => m.Slug == "!ench" + enchantApiName).Any();
 
         public override Expression<Func<IDbItem, long>> GetSelector(FilterArgs args)
         {
