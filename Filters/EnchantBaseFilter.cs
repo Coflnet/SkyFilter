@@ -11,18 +11,18 @@ namespace Coflnet.Sky.Filter
     {
         private Enchantment.EnchantmentType enchant;
         public override string Name { get; }
-        private string enchantApiName;
+        private readonly string modifierSlug;
 
         public EnchantBaseFilter(Enchantment.EnchantmentType enchant, string name = null, string enchantApiName = null)
         {
             this.enchant = enchant;
             Name = name ?? enchant.ToString();
-            this.enchantApiName = (enchantApiName ?? enchant.ToString()).ToLower();
+            modifierSlug = "!ench" + (enchantApiName ?? enchant.ToString()).ToLower();
         }
 
         public override IEnumerable<object> OptionsGet(OptionValues options)
         {
-            var all = options.Options.Where(o => o.Key == "!ench" + enchantApiName).FirstOrDefault().Value;
+            var all = options.Options.GetValueOrDefault(modifierSlug);
             if (all == null)
                 return new object[] { 0 };
             var ints = all.Select(o => Convert.ToInt32(o));
@@ -30,7 +30,7 @@ namespace Coflnet.Sky.Filter
         }
 
         public override Func<Coflnet.Sky.Items.Client.Model.Item, bool> IsApplicable =>
-                i => i.Modifiers.Where(m => m.Slug == "!ench" + enchantApiName).Any();
+                i => i.Modifiers.Any(m => m.Slug == modifierSlug);
 
         public override Expression<Func<IDbItem, long>> GetSelector(FilterArgs args)
         {

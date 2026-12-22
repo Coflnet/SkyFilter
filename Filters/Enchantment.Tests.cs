@@ -72,6 +72,14 @@ namespace Coflnet.Sky.Filter
         }
 
         [Test]
+        public void LootingOptionsUseOnlyTheExactEnchant()
+        {
+            var filter = new EnchantBaseFilter(Enchantment.EnchantmentType.looting);
+            var options = new OptionValues(new() { ["!enchlooting_new"] = new() { "7" }, ["!enchlooting"] = new() { "3" } });
+            Assert.That(filter.OptionsGet(options), Is.EqualTo(new[] { 0, 3 }));
+        }
+
+        [Test]
         public void Empty()
         {
             Assert.Throws<CoflnetException>(() => filters.GetMatcher(new System.Collections.Generic.Dictionary<string, string>()
